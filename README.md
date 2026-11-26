@@ -4,28 +4,29 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"/></a>
-  <img src="https://img.shields.io/badge/Claude%20Code-skill-d97757" alt="Claude Code skill"/>
-  <img src="https://img.shields.io/badge/version-1.0.0-informational" alt="Version 1.0.0"/>
+  <img src="https://img.shields.io/badge/Claude%20Code-skills-d97757" alt="Claude Code skills"/>
+  <img src="https://img.shields.io/badge/version-2.0.0-informational" alt="Version 2.0.0"/>
 </p>
 
 <p align="center">
-  <b>Stop shipping websites that look AI-generated.</b><br/>
-  One command runs your request through the best design skills in the right order, studies real well-designed sites first, and checks the result in a browser.
+  <b>Stop shipping UI that looks AI-generated.</b><br/>
+  Two skills, <code>/webdesign</code> for websites and <code>/frontend</code> for product UI, that carry the best ideas from the most-installed design skills, check their work in a real browser, and learn from what you reject.
 </p>
 
 ---
 
-Ask Claude for a website and you usually get the same page: purple gradient, emoji icons, three identical cards. There are great design skills out there, but used together they fight over the look, and nobody makes them run in order.
+Ask Claude for a website and you usually get the same page: purple gradient, emoji icons, three identical cards, every section fading up on scroll. The fix is spread across a dozen popular design skills, each with its own opinions, and installed together they fight over the look.
 
-`/webdesign` is the conductor. Install it once, type one command, and each stage gets one owner skill.
+These two skills merge what those skills get right into one pipeline each, in plain rules with exact values. No other skills to install, no accounts, no scripts.
 
-- **Real references, not defaults.** Before designing, it opens 3 well-designed sites in the browser, screenshots them, and writes a brief of patterns worth borrowing.
-- **One design lead.** `design-taste-frontend` leads websites and `impeccable` leads apps, so skills never fight over the look.
-- **Checked in a real browser.** Every result is screenshotted at phone and desktop width and fixed before you see it.
-- **Matches what you have.** When it changes an existing site, it reuses your fonts, colours and spacing, and reverts anything that looks worse.
-- **Gets better over time.** It writes down what you rejected and avoids it next run. `/webdesign upgrade` looks for better skills and installs only what you approve.
+- **Real references first.** Before designing, it studies 2–3 well-designed sites or products in your category and writes down the patterns worth borrowing.
+- **A plan checked against AI tells.** Palette, type, layout and one bold move are written down, then tested against a list of 30+ generated-design defaults and revised.
+- **Every state, every detail.** Loading, empty, error and success states; press feedback, popover origins, tooltip timing, easing curves.
+- **Checked in a real browser.** Screenshots at 1440, 1024, 768, 390 and 320, keyboard only, 200% zoom, reduced motion, then a scored review.
+- **Stress-tested.** `/frontend` feeds your UI realistic worst-case data (long names, 1 vs 1,284 items, RTL text) and shows what breaks.
+- **Gets better over time.** It writes down what you rejected and avoids it next time. `upgrade` searches skills.sh for new ideas and merges the ones you approve.
 
-> **Before you install:** `/webdesign` is free and open source (MIT). It is one instruction file with no code of its own. It opens public websites in your browser for references and installs nothing without asking. [What it does on your computer](#what-webdesign-does-on-your-computer) lists all of it.
+> **Before you install:** free and open source (MIT). Each skill is Markdown instructions only: no code, no network calls of its own. It opens public websites in your browser for references and installs nothing without asking. [What they do on your computer](#what-they-do-on-your-computer) lists all of it.
 
 ## Get started
 
@@ -38,123 +39,107 @@ You need Claude Code. In Claude Code, run:
 Or with the skills CLI:
 
 ```bash
-npx skills add ImLiquify/webdesign-skill@webdesign -g -y
+npx skills add ImLiquify/webdesign-skill -g -y
 ```
 
-Then install the design skills it routes to. Any you skip are reported and skipped, so it works with any subset:
-
-```bash
-npx skills add vercel-labs/skills --skill find-skills -g -y
-npx skills add vercel-labs/agent-skills@web-design-guidelines -g -y
-npx skills add pbakaus/impeccable@impeccable -g -y
-npx skills add leonxlnx/taste-skill@design-taste-frontend -g -y
-npx skills add nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max -g -y
-npx skills add emilkowalski/skills@apple-design -g -y
-npx skills add shadcn-ui/ui@shadcn -g -y
-npx skills add coreyhaines31/marketingskills@copywriting -g -y
-npx skills add anthropics/skills@frontend-design -g -y
-```
-
-Open a new chat and type `/webdesign` followed by what you want.
+That installs both skills. Open a new chat and type `/webdesign` or `/frontend` followed by what you want. Installed as a plugin, they may show as `/webdesign:webdesign` and `/webdesign:frontend`.
 
 ---
 
-## How it works
+## Which one?
+
+| You're working on | Use |
+|---|---|
+| Landing page, company or product site, portfolio, shop, restaurant, docs site | `/webdesign` |
+| App screens, dashboards, tables, forms, settings, onboarding, components, a design system | `/frontend` |
+
+## How /webdesign works
 
 <p align="center">
   <img src="docs/how-it-works.svg" width="900" alt="Diagram: /webdesign routes the request through Copy, References, Direction and build, Motion, Browser check, Review and fix, Performance, then a report that feeds the Lessons list."/>
 </p>
 
-### 1. Copy first
+1. **Route.** Works out the kind of site (software, product, service, place, portfolio, content), because it decides the visuals: a cafe gets photographs and good type, never shader effects.
+2. **Brief and copy.** What's sold, to whom, the one main action. Writes the copy first: the headline names what it is and who it's for, buttons are a verb and an object, nothing invented.
+3. **References.** Studies three strong live sites at desktop and phone width, reads their real type and spacing values, and writes a brief of patterns to borrow.
+4. **Direction plan.** 4–6 named colours, one or two typefaces with a scale, the page as screens, one bold move, one motion moment. Then a self-check against the AI-tells list.
+5. **Build.** In your project's stack, with tokens in one place and a quality floor: semantics, focus, forms, images, fonts.
+6. **Browser check.** One batched round at five widths plus keyboard, zoom and reduced motion; fix, confirm once, stop.
+7. **Scored review.** A 12-point checklist out of 10, the AI-tells scan, and a findings table with `file:line` fixes.
+8. **Performance** when going live: image formats, font loading, layout shift, Core Web Vitals.
 
-For websites, `copywriting` writes the headline, sections and calls to action before any layout, so the design is built around real words instead of placeholder text.
+## How /frontend works
 
-### 2. References from real sites
-
-It picks 3 well-designed sites in your category (your own picks come first), opens them in the browser at 1440px and 375px, and reads their real font sizes, colours, spacing and corner radius. The result is a short brief: 3–5 patterns to borrow from each site and one thing to avoid. It borrows patterns, never logos, images or text.
-
-```
-/webdesign a pricing page, use stripe.com and linear.app as references
-```
-
-### 3. One lead designs and builds
-
-| You're building | Lead skill | Helpers |
-|---|---|---|
-| Website, landing page, portfolio | `design-taste-frontend` | `ui-ux-pro-max` for palettes and fonts |
-| App, dashboard, settings, forms | `impeccable` | `shadcn` in React + Tailwind projects |
-
-The lead owns layout, type and colour. Helpers answer specific questions and never override it. The code is written in your project's own stack.
-
-### 4. Motion, only when it's needed
-
-`apple-design` handles springs, gestures and interruptible transitions, but only for pages that have them. Static pages are left alone.
-
-### 5. Browser check
-
-The page is run and screenshotted at 375px and 1440px. What looks wrong gets fixed before you see it.
-
-### 6. Review and fix
-
-`web-design-guidelines` checks accessibility and best practice, then `impeccable` audits and polishes. Small fixes (contrast, alt text, focus rings) go straight in. Anything that adds visible UI goes back through the design lead, reuses your existing style, and is compared before and after. If the new version looks worse, it's reverted.
-
-### 7. Performance, for production
-
-`webperf` checks Core Web Vitals, image weight and render-blocking files, but only when you mention speed or the site is going live.
-
-### Lessons and upgrades
-
-When you say a result looks bad, a one-line rule goes into the skill's **Lessons** list, and every run reads that list first. After 30 days, the end-of-run report reminds you to run `/webdesign upgrade`. That command:
-
-1. updates your installed skills (after asking),
-2. searches skills.sh for better ones, keeping only well-installed skills from trusted sources,
-3. reads each candidate's files for scripts, network calls and hidden instructions,
-4. shows you a table, then installs and wires in only the ones you approve.
-
----
+1. **Route.** Surface (dashboard, table, form, editor, component, design system) and the system already in the project: tokens, component library, `DESIGN.md`. Reuse before creating.
+2. **The job.** Who uses it, how often, the primary task, the real data contract, every state.
+3. **References** from products known for great UI: Linear, Stripe, Vercel, Raycast, Notion.
+4. **The system.** Three token layers (primitives, semantic, component), Tailwind v4 `@theme`, shadcn theming, and a `DESIGN.md` written in plain language with exact values.
+5. **Build** with every state designed and the interaction details right.
+6. **Stress test** behind a dev-only Demo / Worst case / Empty / One / Many toggle.
+7. **Browser check and scored review**, as above.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `/webdesign <request>` | Full pipeline: copy, references, build, motion, browser check, review, performance |
-| `/webdesign quick <request>` | Skips optional stages and uses one reference |
-| `/webdesign review <what>` | Audits existing UI, reports findings, asks before fixing |
-| `/webdesign upgrade [focus]` | Looks for better skills, installs only what you approve |
-
-Installed as a plugin, the command may show as `/webdesign:webdesign`.
+| `/webdesign <request>` | Full website pipeline |
+| `/webdesign quick <request>` | Skips references and performance |
+| `/webdesign review <what>` | Scores an existing site and lists fixes, asks before changing anything |
+| `/webdesign upgrade [focus]` | Looks for better ideas on skills.sh and merges the ones you approve |
+| `/frontend <request>` | Full product-UI pipeline |
+| `/frontend quick <request>` | Skips references and the stress test |
+| `/frontend review <what>` | Scores existing UI and lists fixes |
+| `/frontend stress <component>` | Worst-case data test only |
+| `/frontend system` | Builds or documents the design system and `DESIGN.md` |
+| `/frontend upgrade [focus]` | Same as above, for product UI |
 
 ---
 
 ## Requirements
 
 - **Claude Code.**
-- **A browser tool** for references and screenshots: the desktop app's built-in browser, Claude in Chrome, or Playwright. Without one, those stages are skipped and it works from code alone.
-- **Optional:** the design skills listed under [Get started](#get-started). Any missing one is skipped.
+- **A browser tool** for references and checks: the desktop app's built-in browser, Claude in Chrome, or Playwright. Without one, those stages are skipped and the report says what couldn't be checked.
 
-## What /webdesign does on your computer
+## What they do on your computer
 
-A full list, so you know what you're installing.
-
-- **No code of its own.** The skill is one Markdown file of instructions. It runs only when you type `/webdesign`; Claude never starts it by itself.
-- **Websites it opens:** the reference sites it picks or you name, plus design galleries like godly.website or land-book.com when it needs ideas. It only reads them. Nothing is logged in, submitted or downloaded.
-- **Files it writes:** your project's code, plus `.webdesign/references.md` (the reference brief) if it saves one.
-- **Installs:** only in `upgrade` mode, and only skills you approve, via `npx skills add`. It edits its own skill file to route to them.
-- **Model calls:** none beyond your normal chat. The skills it loads add to the context of that chat.
+- **No code of their own.** Each skill is Markdown instructions. They run only when you type the command; Claude never starts them by itself.
+- **Websites opened:** reference sites they pick or you name, and design galleries like godly.website or mobbin.com. Read only: nothing is signed into, submitted or downloaded.
+- **Files written:** your project's code, `DESIGN.md` when `/frontend` builds a system, `.webdesign/references.md` if a reference brief is saved, and the skill's own **Lessons** list.
+- **Upgrade mode** runs `npx skills find` and reads candidate skills from GitHub as text. It edits its own reference files only after you approve each idea, and installs nothing unless you ask.
+- **Model calls:** none beyond your normal chat.
 
 ## FAQ
 
+**Do I still need impeccable, taste-skill or the others?**
+No. The ideas that matter are written into these skills' reference files. Keeping others installed is fine, but you don't need them.
+
 **Will it copy other websites?**
-No. It borrows patterns like layout, spacing rhythm and hierarchy, and never logos, images, illustrations or text.
+No. It borrows patterns like layout, spacing rhythm and hierarchy, never logos, images, copy, code or a site's whole look.
 
-**Why one lead skill instead of all of them?**
-Design skills have opinions. Two leads on one page give you a mix of two styles. Here, the others only answer questions the lead leaves open, or check its work.
-
-**Can it install things without asking?**
-No. `upgrade` shows you every candidate with its install count, source and risk notes, and installs only the ones you say yes to.
+**Can it change itself without asking?**
+Only the **Lessons** list, one line when you reject something. Everything else in upgrade mode is shown to you first.
 
 **Does it cost money?**
-The skill is free. It runs in your normal Claude Code chat and counts toward your usage like any other request.
+No. It runs in your normal Claude Code chat and counts toward your usage like any other request.
+
+## Credits
+
+Built on ideas from these skills, rewritten in our own words. Thanks to their authors:
+
+| Skill | Author | Licence |
+|---|---|---|
+| [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Anthropic | see repo |
+| [taste-skill / design-taste-frontend](https://github.com/leonxlnx/taste-skill) | Leon Lin | MIT |
+| [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 |
+| [emil-design-eng, break-ui, animation-performance, apple-design](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT |
+| [web-design-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Vercel | see repo |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Next Level Builder | MIT |
+| [refactoring-ui, web-typography](https://github.com/wondelai/skills) | wondelai (after *Refactoring UI* by Adam Wathan and Steve Schoger) | MIT |
+| [frontend-ui-engineering](https://github.com/addyosmani/agent-skills) and [accessibility](https://github.com/addyosmani/web-quality-skills) | Addy Osmani | MIT |
+| [tailwind-design-system](https://github.com/wshobson/agents) | Seth Hobson | MIT |
+| [design-md](https://github.com/google-labs-code/stitch-skills) | Google Labs | Apache-2.0 |
+| [copywriting](https://github.com/coreyhaines31/marketingskills) | Corey Haines | MIT |
+| [uizze-ui](https://github.com/uizze/uizze) | Uizze | MIT |
 
 ## License
 

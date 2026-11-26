@@ -1,7 +1,7 @@
 {
   "name": "webdesign",
-  "version": "1.0.0",
-  "description": "One command for web design: runs your request through the best design skills in order (copy, real-world references, direction and build, motion, browser check, review, performance) and learns from what you reject.",
+  "version": "2.0.0",
+  "description": "Two self-contained design skills for Claude Code. /webdesign builds and reviews websites: copy first, real-world references, a design plan checked against AI tells, a quality floor, a browser check at five widths and a scored review. /frontend does the same for product UI: design systems, components, every state, interaction craft and worst-case data stress tests. Both learn from what you reject and upgrade themselves from the best skills on skills.sh.",
   "author": {
     "name": "Mohamed Kaiser",
     "url": "https://github.com/ImLiquify"
